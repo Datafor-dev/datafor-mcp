@@ -1,6 +1,6 @@
 {
   "name": "datafor-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Official datafor.dev MCP server: Google SERP and keyword data, Amazon, Trendyol, Shopify and Inditex products, and any web page as Markdown for Claude, Cursor and any MCP client.",
   "mcpName": "dev.datafor/datafor",
   "type": "module",
@@ -43,10 +43,10 @@
   "homepage": "https://datafor.dev/docs/mcp",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/datafor-dev/datafor-mcp.git"
+    "url": "git+https://github.com/Datafor-dev/datafor-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/datafor-dev/datafor-mcp/issues"
+    "url": "https://github.com/Datafor-dev/datafor-mcp/issues"
   },
   "author": "datafor.dev (https://datafor.dev)",
   "license": "MIT",

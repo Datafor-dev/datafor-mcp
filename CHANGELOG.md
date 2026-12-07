@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-07)
+
+- Package metadata points to `github.com/Datafor-dev/datafor-mcp` with the organization's exact letter case, so npm provenance from GitHub Actions matches.
+- README links the Glama listings for this package and for the hosted server.
+- First release published from GitHub Actions with npm trusted publishing.
+
 ## 1.0.0 (2026-12-07)
 
 - First release: a stdio bridge to the hosted datafor.dev MCP server (`https://mcp.datafor.dev/mcp`) with `DATAFOR_API_KEY`.

@@ -150,11 +150,13 @@ The [Logo API](https://datafor.dev/products/logo-api) returns any company's logo
 ## Listed on
 
 - [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=dev.datafor) as `dev.datafor/datafor`
-- [Glama](https://glama.ai/mcp/servers/datafor-dev/datafor-mcp)
+- [Glama: this package](https://glama.ai/mcp/servers/Datafor-dev/datafor-mcp) and [Glama: the hosted server](https://glama.ai/mcp/connectors/dev.datafor/datafor)
 
-[![datafor-dev/datafor-mcp MCP server](https://glama.ai/mcp/servers/datafor-dev/datafor-mcp/badges/score.svg)](https://glama.ai/mcp/servers/datafor-dev/datafor-mcp)
+[![Datafor-dev/datafor-mcp MCP server](https://glama.ai/mcp/servers/Datafor-dev/datafor-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Datafor-dev/datafor-mcp)
 
-Try it in the [MCP Inspector](https://github.com/modelcontextprotocol/inspector):
+On Glama you can browse every tool and its quality score, and try the server online in the [Glama MCP Inspector](https://glama.ai/mcp/inspector) before you install anything.
+
+Or run it locally in the [MCP Inspector](https://github.com/modelcontextprotocol/inspector):
 
 ```bash
 npx @modelcontextprotocol/inspector -e DATAFOR_API_KEY=sk_your_key -- npx -y datafor-mcp
