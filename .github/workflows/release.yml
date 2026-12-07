@@ -1,5 +1,9 @@
-# Publishes to npm when a version tag (v1.2.3) is pushed, after approval in the `npm` environment.
-# Uses npm trusted publishing (OIDC): no token is stored in the repo.
+# Publishes a version tag (v1.2.3) after approval in the `npm` environment, to:
+#   1. npm, with trusted publishing (OIDC): no npm token is stored anywhere.
+#   2. The official MCP registry (dev.datafor/datafor), signed in with the datafor.dev DNS key.
+#      The key is the MCP_PRIVATE_KEY secret of the `npm` environment, so only an approved
+#      run on a v* tag can read it.
+# Steps skip work that is already done, so a failed run can simply be re-run.
 name: Release
 
 on:
@@ -14,6 +18,9 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     environment: npm
+    env:
+      # Pinned on purpose. Upgrade deliberately; the archive is verified with Sigstore below.
+      MCP_PUBLISHER_VERSION: v1.8.23
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,7 +29,72 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm install -g npm@latest
       - run: npm ci
-      - name: Tag matches package.json
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: Tag matches package.json and server.json
+        run: |
+          test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+          node scripts/check-server-json.mjs
       - run: npm test
-      - run: npm publish --access public
+
+      # 1. npm
+      - name: Publish to npm (skipped if this version is already there)
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if npm view "datafor-mcp@$version" version >/dev/null 2>&1; then
+            echo "datafor-mcp@$version is already on npm."
+          else
+            npm publish --access public
+          fi
+      - name: Wait until npm serves the new version
+        # The registry checks the npm package (its mcpName) before it accepts server.json.
+        run: |
+          version=$(node -p "require('./package.json').version")
+          for i in $(seq 1 30); do
+            if npm view "datafor-mcp@$version" version >/dev/null 2>&1; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::datafor-mcp@$version did not appear on npm within 5 minutes."
+          exit 1
+
+      # 2. Official MCP registry
+      - name: Is this version already in the MCP registry?
+        id: registry
+        run: |
+          version=$(node -p "require('./package.json').version")
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0/servers/dev.datafor%2Fdatafor/versions/$version")
+          if [ "$code" = 200 ]; then
+            echo "dev.datafor/datafor $version is already in the registry."
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install cosign
+        if: steps.registry.outputs.published == 'false'
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download and verify mcp-publisher
+        if: steps.registry.outputs.published == 'false'
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+      - name: Sign in to the MCP registry (DNS proof for datafor.dev)
+        if: steps.registry.outputs.published == 'false'
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+        run: |
+          if [ -z "$MCP_PRIVATE_KEY" ]; then
+            echo "::error::The npm environment has no MCP_PRIVATE_KEY secret (the hex Ed25519 key behind the datafor.dev TXT record)."
+            exit 1
+          fi
+          ./mcp-publisher login dns --domain datafor.dev
+      - name: Publish server.json to the MCP registry
+        if: steps.registry.outputs.published == 'false'
+        run: ./mcp-publisher publish server.json

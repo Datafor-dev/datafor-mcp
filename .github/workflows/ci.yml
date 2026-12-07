@@ -22,3 +22,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: server.json matches package.json
+        run: node scripts/check-server-json.mjs

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.datafor/datafor",
+  "title": "Datafor",
+  "description": "Web data for AI agents: Google SERP, keywords, Amazon, Trendyol, Shopify, Inditex, URL to Markdown.",
+  "version": "1.0.1",
+  "websiteUrl": "https://datafor.dev/docs/mcp",
+  "repository": {
+    "url": "https://github.com/Datafor-dev/datafor-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.datafor.dev/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "datafor-mcp",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "DATAFOR_API_KEY",
+          "description": "Your datafor.dev API key (sk_...). Create one at https://app.datafor.dev/api-keys",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
