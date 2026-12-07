@@ -1,0 +1,60 @@
+{
+  "name": "datafor-mcp",
+  "version": "1.0.0",
+  "description": "Official datafor.dev MCP server: Google SERP and keyword data, Amazon, Trendyol, Shopify and Inditex products, and any web page as Markdown for Claude, Cursor and any MCP client.",
+  "mcpName": "dev.datafor/datafor",
+  "type": "module",
+  "bin": {
+    "datafor-mcp": "dist/index.js"
+  },
+  "main": "dist/bridge.js",
+  "types": "dist/bridge.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "snapshot": "node scripts/snapshot.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "datafor",
+    "web-scraping",
+    "serp",
+    "seo",
+    "keyword-research",
+    "google-ads",
+    "amazon",
+    "trendyol",
+    "shopify",
+    "ecommerce",
+    "price-monitoring",
+    "ai-agents"
+  ],
+  "homepage": "https://datafor.dev/docs/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/datafor-dev/datafor-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/datafor-dev/datafor-mcp/issues"
+  },
+  "author": "datafor.dev (https://datafor.dev)",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.3"
+  }
+}
