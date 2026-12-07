@@ -100,7 +100,7 @@ claude mcp add datafor --env DATAFOR_API_KEY=sk_your_key -- npx -y datafor-mcp
 docker build -t datafor-mcp . && docker run -i --rm -e DATAFOR_API_KEY=sk_your_key datafor-mcp
 ```
 
-Requires Node.js 18 or newer.
+Requires Node.js 20 or newer.
 
 ## Tools
 
