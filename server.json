@@ -3,7 +3,7 @@
   "name": "dev.datafor/datafor",
   "title": "Datafor",
   "description": "Web data for AI agents: Google SERP, keywords, Amazon, Trendyol, Shopify, Inditex, URL to Markdown.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "websiteUrl": "https://datafor.dev/docs/mcp",
   "repository": {
     "url": "https://github.com/Datafor-dev/datafor-mcp",
@@ -20,7 +20,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "datafor-mcp",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "transport": {
         "type": "stdio"
       },

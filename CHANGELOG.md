@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 (2026-12-11)
+
+- Tool list snapshot from the hosted server 1.2.0: five new tools, `car_prices` (new-car prices from 29 brands' own sites), `ev_stations` (EV charging stations from 18 operators), `migros_products` (Migros, Macrocenter, Tazedirekt, Mion, Petimo), `amazon_product_detail` (23 Amazon marketplaces) and `trendyol_reviews`; `amazon_search` takes a `category`.
+
 ## 1.0.1 (2026-12-07)
 
 - Package metadata points to `github.com/Datafor-dev/datafor-mcp` with the organization's exact letter case, so npm provenance from GitHub Actions matches.

@@ -1,6 +1,6 @@
 {
   "name": "datafor-mcp",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Official datafor.dev MCP server: Google SERP and keyword data, Amazon, Trendyol, Shopify and Inditex products, and any web page as Markdown for Claude, Cursor and any MCP client.",
   "mcpName": "dev.datafor/datafor",
   "type": "module",
