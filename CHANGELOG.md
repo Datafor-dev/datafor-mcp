@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 (2026-12-14)
+
+- Tool list snapshot from the hosted server 1.3.0, with 18 new tools: stores built on Akinon (`akinon_products`: Koton, Lacoste, Gap Türkiye…), Ticimax (`ticimax_products`: English Home, Avva, Tekzen…), SAP Commerce (`hybris_products`: Koçtaş, Penti, Mopaş, Avansas, ADL) and Magento (`magento_products`: Rossmann, Armağan Oyuncak, Gait), Mango in 82 countries (`mango_products`), single-brand stores (`brand_store_products`), Hepsiburada (`hepsiburada`), Akakçe (`akakce`), Şok Market (`sok_products`), Sharaf DG, Xcite and Safat Home (`gulf_store_products`), food delivery (`dominos_tr`, `trendyol_go_food`, `yemeksepeti`), used-car ads in Qatar and Kuwait (`vehicle_listings`) and LinkedIn (`linkedin_jobs`, `linkedin_job_detail`, `linkedin_company`, `linkedin_post`).
+
 ## 1.1.1 (2026-12-14)
 
 - Tool list snapshot from the hosted server 1.2.1: `url_scraper` returns only the fields you name as JSON (`extract_fields`, `extract_schema`, `extract_prompt`, +4 credits per 60,000 characters of page text), the page's own structured data, and Markdown without menus and footers (`only_main_content`).
