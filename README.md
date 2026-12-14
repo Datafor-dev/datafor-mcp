@@ -11,7 +11,7 @@
 
 <p align="center">
   The official <a href="https://datafor.dev">datafor.dev</a> MCP server: live Google results and keyword data,<br>
-  Amazon, Trendyol, Shopify and Inditex products, and any web page as Markdown, inside Claude, Cursor or any MCP client.
+  Amazon, Trendyol, Shopify and Inditex products, and any web page as Markdown or as JSON with only the fields you name, inside Claude, Cursor or any MCP client.
 </p>
 
 <p align="center">
@@ -31,6 +31,7 @@ datafor.dev is a web data API and MCP server for AI agents: 2,500+ ready-made sc
 |---|---|---|
 | **An SEO analyst** | "Who ranks top 10 for *running shoes* in Germany, and which shopping ads show?" · "Expand *protein powder* into the long tail people type in the UK." | `google_serp`, `google_keyword_suggestor` |
 | **A digital marketer** | "Read these five competitor landing pages and compare their offers and claims." · "Which topics around *meal prep* have real search volume?" | `url_scraper`, `google_keyword_suggestor`, `google_ads_keyword_planner` |
+| **An analyst who needs data from any site** | "Get every product on this category page with name, price and stock." · "Pull the spec table from these product pages." | `url_scraper` with `extract_fields` or `extract_schema` |
 | **A marketplace seller** (Amazon, Trendyol) | "Who else sells this product on Trendyol, and who is cheapest?" · "Search Amazon.de for *standing desk*: prices, ratings, is Amazon the seller?" | `trendyol_product_detail`, `trendyol_search`, `trendyol_store_products`, `amazon_search` |
 | **A Google Ads advertiser** | "Monthly volume, competition and CPC range for these 20 keywords in the US." · "Who shows shopping ads for *wireless earbuds*?" | `google_ads_keyword_planner`, `google_serp` |
 | **Tracking competitors' products** | "List everything this Shopify store sells, with sizes, prices and stock." · "What did Massimo Dutti add as new arrivals in Spain?" | `shopify_products`, `inditex_products`, `trendyol_store_products` |
@@ -109,7 +110,7 @@ Requires Node.js 20 or newer.
 | `google_serp` | Live Google results: organic ranking, shopping ads and product cards with prices, by country (up to 3 pages) | 5 per results page |
 | `google_keyword_suggestor` | Keyword ideas from Google autocomplete, one or two levels deep | 5 per lookup |
 | `google_ads_keyword_planner` | Keyword Planner data without an Ads account: monthly volume, competition, CPC bids, 12-month trend | 5 per request |
-| `url_scraper` | Any public page as Markdown or HTML, its links, images or a screenshot; from a chosen country or as a phone | 1 per page |
+| `url_scraper` | Any public page as JSON with only the fields you name (`extract_fields`, `extract_schema`, `extract_prompt`), its own structured data, Markdown without menus and footers, HTML, links, images or a screenshot; from a chosen country or as a phone | 1 per page; JSON extraction +4 per 60,000 characters of page text |
 | `amazon_search` | Amazon search in 23 marketplaces: prices, ratings, and whether Amazon or another seller sells it | 1 per page |
 | `trendyol_search` | Trendyol search: price, brand, rating and seller of every listing | 1 per page |
 | `trendyol_store_products` | Everything a Trendyol store sells, best sellers first | 1 per page |
@@ -125,7 +126,7 @@ Search and URL tools take a list too (`queries`, `urls`, `products`), so one cal
 ## Credits and approvals
 
 - Only requests that return data are billed. Failed requests are refunded automatically.
-- Datafor asks before it spends. Clients that can show forms get a confirmation with the cost and your balance; elsewhere the assistant asks you in the chat first. You can change or turn off the threshold per key at [app.datafor.dev/api-keys](https://app.datafor.dev/api-keys).
+- Ordinary calls run without a question, so scheduled jobs keep working. Datafor asks only before a large call (over 250 credits by default): clients that can show forms get a confirmation with the cost and your balance; elsewhere the assistant asks you in the chat first. You can change or turn off the threshold per key at [app.datafor.dev/api-keys](https://app.datafor.dev/api-keys).
 - Free plan, no credit card. Paid plans start at $20/month for 10,000 credits. [Pricing](https://datafor.dev/pricing)
 
 ## Beyond these tools

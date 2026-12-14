@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 (2026-12-14)
+
+- Tool list snapshot from the hosted server 1.2.1: `url_scraper` returns only the fields you name as JSON (`extract_fields`, `extract_schema`, `extract_prompt`, +4 credits per 60,000 characters of page text), the page's own structured data, and Markdown without menus and footers (`only_main_content`).
+- `amazon_search` and `amazon_product_detail` default to amazon.com when `country` is left out (they used amazon.com.tr).
+- Ordinary calls run without a credit question; Datafor asks only before a large call (over 250 credits by default).
+
 ## 1.1.0 (2026-12-11)
 
 - Tool list snapshot from the hosted server 1.2.0: five new tools, `car_prices` (new-car prices from 29 brands' own sites), `ev_stations` (EV charging stations from 18 operators), `migros_products` (Migros, Macrocenter, Tazedirekt, Mion, Petimo), `amazon_product_detail` (23 Amazon marketplaces) and `trendyol_reviews`; `amazon_search` takes a `category`.
