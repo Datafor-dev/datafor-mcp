@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 (2026-12-15)
+
+- Tool list snapshot from the hosted server 1.3.2: `shopify_products` takes `product` (a product URL or handle) and returns that one product with its description, images and every variant with price and stock, for 2 credits.
+
 ## 1.2.1 (2026-12-15)
 
 - Tool list snapshot from the hosted server 1.3.1: the same 36 tools and parameters with shorter descriptions, about 15% fewer tokens in the model's context (30,730 to 26,087, counted with Anthropic's token counter). Text every tool repeated now lives once in the server instructions.
