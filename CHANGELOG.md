@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.3 (unreleased)
+## 1.2.3 (2026-12-16)
 
 - New wording in the package, the registry entry and the README: clean web data back. The product name is written datafor.dev everywhere, also in the messages the bridge returns.
 - README: all 36 tools are in the table.
