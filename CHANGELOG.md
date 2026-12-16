@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.3 (unreleased)
+
+- New wording in the package, the registry entry and the README: clean web data back. The product name is written datafor.dev everywhere, also in the messages the bridge returns.
+- README: all 36 tools are in the table.
+- Tool list snapshot from the hosted server 1.3.3 (same tools and parameters).
+
 ## 1.2.2 (2026-12-15)
 
 - Tool list snapshot from the hosted server 1.3.2: `shopify_products` takes `product` (a product URL or handle) and returns that one product with its description, images and every variant with price and stock, for 2 credits.

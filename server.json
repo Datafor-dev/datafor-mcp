@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.datafor/datafor",
-  "title": "Datafor",
-  "description": "Web data for AI agents: Google SERP, keywords, Amazon, Trendyol, Shopify, Inditex, URL to Markdown.",
-  "version": "1.2.2",
+  "title": "datafor.dev",
+  "description": "Clean web data back for AI agents: fixed JSON from tested code, up to 46x fewer tokens.",
+  "version": "1.2.3",
   "websiteUrl": "https://datafor.dev/docs/mcp",
   "repository": {
     "url": "https://github.com/Datafor-dev/datafor-mcp",
@@ -20,7 +20,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "datafor-mcp",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "transport": {
         "type": "stdio"
       },

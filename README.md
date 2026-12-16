@@ -7,11 +7,10 @@
   </a>
 </p>
 
-<h3 align="center">Stop writing scrapers. 2,500+ are ready for your agent.</h3>
+<h3 align="center">Clean web data back.</h3>
 
 <p align="center">
-  The official <a href="https://datafor.dev">datafor.dev</a> MCP server: live Google results and keyword data,<br>
-  Amazon, Trendyol, Shopify and Inditex products, and any web page as Markdown or as JSON with only the fields you name, inside Claude, Cursor or any MCP client.
+  datafor.dev gives AI agents clean data back from the web: fixed JSON fields from tested code, with no page noise and no model guessing.
 </p>
 
 <p align="center">
@@ -23,11 +22,11 @@
 
 ---
 
-datafor.dev is a web data API and MCP server for AI agents: 2,500+ ready-made scrapers, search results and keyword data behind one API key. This server gives your assistant those tools, so you can ask in plain language and get fresh data back.
+The official [datafor.dev](https://datafor.dev) MCP server. Web data API & MCP server for AI agents: thousands of ready-made scrapers, any URL as clean Markdown, search results and keyword data behind one API key. Up to 46x fewer tokens than sending the page to an LLM, and the same record every time. This server gives Claude, Cursor and any MCP client those tools, so you can ask in plain language and get clean data back.
 
 ## What you can ask
 
-| If you are… | Ask your assistant | Datafor tools it uses |
+| If you are… | Ask your assistant | datafor.dev tools it uses |
 |---|---|---|
 | **An SEO analyst** | "Who ranks top 10 for *running shoes* in Germany, and which shopping ads show?" · "Expand *protein powder* into the long tail people type in the UK." | `google_serp`, `google_keyword_suggestor` |
 | **A digital marketer** | "Read these five competitor landing pages and compare their offers and claims." · "Which topics around *meal prep* have real search volume?" | `url_scraper`, `google_keyword_suggestor`, `google_ads_keyword_planner` |
@@ -36,13 +35,13 @@ datafor.dev is a web data API and MCP server for AI agents: 2,500+ ready-made sc
 | **A Google Ads advertiser** | "Monthly volume, competition and CPC range for these 20 keywords in the US." · "Who shows shopping ads for *wireless earbuds*?" | `google_ads_keyword_planner`, `google_serp` |
 | **Tracking competitors' products** | "List everything this Shopify store sells, with sizes, prices and stock." · "What did Massimo Dutti add as new arrivals in Spain?" | `shopify_products`, `inditex_products`, `trendyol_store_products` |
 
-Ask *"What can Datafor do?"* and the assistant answers in plain language with examples (the free `what_can_datafor_do` tool).
+Ask *"What can datafor.dev do?"* and the assistant answers in plain language with examples (the free `what_can_datafor_do` tool).
 
 ## Connect
 
 ### Option 1: remote server (recommended, no key)
 
-If your client supports remote MCP servers, connect the hosted endpoint and sign in with your Datafor account. Nothing to install.
+If your client supports remote MCP servers, connect the hosted endpoint and sign in with your datafor.dev account. Nothing to install.
 
 ```
 https://mcp.datafor.dev/mcp
@@ -115,8 +114,18 @@ Requires Node.js 20 or newer.
 | `trendyol_search` | Trendyol search: price, brand, rating and seller of every listing | 1 per page |
 | `trendyol_store_products` | Everything a Trendyol store sells, best sellers first | 1 per page |
 | `trendyol_product_detail` | One product's price at every Trendyol seller | 1 per product |
+| `trendyol_reviews`, `amazon_product_detail` | Product reviews on Trendyol; one Amazon product with price, stock, rating breakdown and details | 1 per request |
 | `shopify_products` | Any Shopify store's catalog: products, variants, prices, stock, new arrivals | 1 per 250 products |
 | `inditex_products` | Bershka, Pull&Bear, Stradivarius, Massimo Dutti, Oysho and Lefties by country | 1 per 100 products |
+| `mango_products` | Mango in 82 countries: categories, products with colours, sizes and prices | 1 per request |
+| `akinon_products`, `ticimax_products`, `hybris_products`, `magento_products` | Stores on these platforms: Koton, Lacoste, English Home, Koçtaş, Penti, Rossmann and more | 1 per request |
+| `brand_store_products`, `gulf_store_products` | Single-brand stores such as DeFacto and Levi's; Sharaf DG, Xcite and Safat Home | 1 per request |
+| `migros_products`, `sok_products`, `hepsiburada` | Grocery and marketplace catalogs in Turkey: search, categories, product detail | 1 per request (`hepsiburada` 10 with `residential`) |
+| `akakce` | Akakçe price comparison and retailer brochures | 10 per request (residential IPs) |
+| `dominos_tr`, `trendyol_go_food`, `yemeksepeti` | Restaurants near a location, menus, reviews and campaigns | 1 per request |
+| `linkedin_jobs`, `linkedin_job_detail`, `linkedin_company`, `linkedin_post` | Job search, a job's full text, a company page, a public post | 1 per request |
+| `car_prices`, `vehicle_listings` | New-car price lists by brand and country; used-car ads in Qatar and Kuwait | 1 per request |
+| `ev_stations` | EV charging stations, live availability and tariffs by operator | 1 per request |
 | `what_can_datafor_do` | A plain-language overview of everything above | free |
 | `get_balance` | Your credit balance | free |
 | `get_run` | A past run's result by id | free |
@@ -126,12 +135,12 @@ Search and URL tools take a list too (`queries`, `urls`, `products`), so one cal
 ## Credits and approvals
 
 - Only requests that return data are billed. Failed requests are refunded automatically.
-- Ordinary calls run without a question, so scheduled jobs keep working. Datafor asks only before a large call (over 250 credits by default): clients that can show forms get a confirmation with the cost and your balance; elsewhere the assistant asks you in the chat first. You can change or turn off the threshold per key at [app.datafor.dev/api-keys](https://app.datafor.dev/api-keys).
-- Free plan, no credit card. Paid plans start at $20/month for 10,000 credits. [Pricing](https://datafor.dev/pricing)
+- Ordinary calls run without a question, so scheduled jobs keep working. datafor.dev asks only before a large call (over 250 credits by default): clients that can show forms get a confirmation with the cost and your balance; elsewhere the assistant asks you in the chat first. You can change or turn off the threshold per key at [app.datafor.dev/api-keys](https://app.datafor.dev/api-keys).
+- Free plan: 1,000 credits at sign-up, then 150 every month, no credit card. Paid plans start at $20/month for 15,000 credits. [Pricing](https://datafor.dev/pricing)
 
 ## Beyond these tools
 
-The MCP tools cover the most-used scrapers. The full catalog has **2,500+ APIs** across 900+ brand and country catalogs (fashion, retail, e-commerce, travel, automotive, EV charging, grocery); live ones run today through the REST API, and the rest are on the roadmap and built on request. Browse them at [datafor.dev/catalogs](https://datafor.dev/catalogs) or in [datafor-dev/catalogs](https://github.com/datafor-dev/catalogs).
+The MCP tools cover the most-used scrapers. The full catalog has **thousands of APIs** for brands and countries around the world (fashion, retail, e-commerce, travel, automotive, EV charging, grocery); live ones run today through the REST API, and the rest are on the roadmap and built on request. Browse them at [datafor.dev/catalogs](https://datafor.dev/catalogs) or in [datafor-dev/catalogs](https://github.com/datafor-dev/catalogs).
 
 The [Logo API](https://datafor.dev/products/logo-api) returns any company's logo from its domain or name, ready for an `<img>` tag, at no credit cost.
 

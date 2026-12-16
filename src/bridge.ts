@@ -39,7 +39,7 @@ export interface Snapshot {
 export interface BridgeOptions {
   version: string;
   snapshot: Snapshot;
-  /** A Datafor secret key (sk_…). Without one, tools are listed but calls return setup steps. */
+  /** A datafor.dev secret key (sk_…). Without one, tools are listed but calls return setup steps. */
   apiKey?: string;
   /** The hosted MCP endpoint; override only to test against another deployment. */
   url?: string;
@@ -55,7 +55,7 @@ export interface Bridge {
 
 export function missingKeyMessage(): string {
   return [
-    'Datafor needs an API key before it can run this tool.',
+    'datafor.dev needs an API key before it can run this tool.',
     `1. Create a key at ${API_KEYS_URL} (the free plan needs no card).`,
     '2. Set DATAFOR_API_KEY to that key in this MCP server\'s environment (the "env" block of your MCP client config).',
     '3. Restart the MCP server.',
@@ -75,14 +75,14 @@ function describe(error: unknown): string {
 export function friendlyError(error: unknown, url: string): string {
   if (error instanceof StreamableHTTPError) {
     if (error.code === 401) {
-      return `Datafor rejected DATAFOR_API_KEY (401). Check that the key is active at ${API_KEYS_URL}, update the MCP server's environment and restart it.`;
+      return `datafor.dev rejected DATAFOR_API_KEY (401). Check that the key is active at ${API_KEYS_URL}, update the MCP server's environment and restart it.`;
     }
     if (error.code === 403) {
       return `This API key is not allowed to use the MCP server (403). Create a new key at ${API_KEYS_URL}.`;
     }
   }
-  if (error instanceof McpError) return `Datafor returned an error: ${error.message}`;
-  return `Could not reach Datafor at ${url}: ${describe(error)}`;
+  if (error instanceof McpError) return `datafor.dev returned an error: ${error.message}`;
+  return `Could not reach datafor.dev at ${url}: ${describe(error)}`;
 }
 
 /** The hosted server ended our session (idle timeout or redeploy): open a new one and try again. */
@@ -95,7 +95,7 @@ export function createBridge(options: BridgeOptions): Bridge {
   const log = options.log ?? ((message: string) => process.stderr.write(`[datafor-mcp] ${message}\n`));
 
   const server = new Server(
-    { name: 'datafor', title: 'Datafor', version: options.version, websiteUrl: 'https://datafor.dev' },
+    { name: 'datafor', title: 'datafor.dev', version: options.version, websiteUrl: 'https://datafor.dev' },
     { capabilities: { tools: {} }, instructions: options.snapshot.instructions },
   );
 
