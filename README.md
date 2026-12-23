@@ -122,6 +122,7 @@ Requires Node.js 20 or newer.
 | `brand_store_products`, `gulf_store_products` | Single-brand stores such as DeFacto and Levi's; Sharaf DG, Xcite and Safat Home | 1 per request |
 | `migros_products`, `sok_products`, `hepsiburada` | Grocery and marketplace catalogs in Turkey: search, categories, product detail | 1 per request (`hepsiburada` 10 with `residential`) |
 | `akakce` | Akakçe price comparison and retailer brochures | 10 per request (residential IPs) |
+| `booking` | Booking.com in every country: hotel search with prices for your dates, one hotel's price and price calendar, reviews, room types, every hotel of a country | 1 per request (finding a hotel by its URL adds 1) |
 | `dominos_tr`, `trendyol_go_food`, `yemeksepeti` | Restaurants near a location, menus, reviews and campaigns | 1 per request |
 | `linkedin_jobs`, `linkedin_job_detail`, `linkedin_company`, `linkedin_post` | Job search, a job's full text, a company page, a public post | 1 per request |
 | `car_prices`, `vehicle_listings` | New-car price lists by brand and country; used-car ads in Qatar and Kuwait | 1 per request |

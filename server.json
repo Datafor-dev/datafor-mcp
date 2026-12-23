@@ -3,7 +3,7 @@
   "name": "dev.datafor/datafor",
   "title": "datafor.dev",
   "description": "Clean web data back for AI agents: fixed JSON from tested code, up to 46x fewer tokens.",
-  "version": "1.2.3",
+  "version": "1.3.0",
   "websiteUrl": "https://datafor.dev/docs/mcp",
   "repository": {
     "url": "https://github.com/Datafor-dev/datafor-mcp",
@@ -20,7 +20,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "datafor-mcp",
-      "version": "1.2.3",
+      "version": "1.3.0",
       "transport": {
         "type": "stdio"
       },

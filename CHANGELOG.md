@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 (2026-12-23)
+
+- Tool list snapshot from the hosted server 1.4.0, with one new tool: `booking` (Booking.com hotel search with prices for your dates, one hotel's price and price calendar, reviews, room types, and every hotel of a country).
+
 ## 1.2.3 (2026-12-16)
 
 - New wording in the package, the registry entry and the README: clean web data back. The product name is written datafor.dev everywhere, also in the messages the bridge returns.
