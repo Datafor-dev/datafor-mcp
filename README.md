@@ -20,6 +20,8 @@
   <a href="https://app.datafor.dev"><img src="https://img.shields.io/badge/free%20plan-no%20card-2ea44f" alt="Free plan"></a>
 </p>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-datafor-dev-datafor-mcp-e242c11c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-datafor-dev-datafor-mcp-e242c11c)
+
 ---
 
 The official [datafor.dev](https://datafor.dev) MCP server. Web data API & MCP server for AI agents: thousands of ready-made scrapers, any URL as clean Markdown, search results and keyword data behind one API key. Up to 46x fewer tokens than sending the page to an LLM, and the same record every time. This server gives Claude, Cursor and any MCP client those tools, so you can ask in plain language and get clean data back.
