@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1 (2026-12-28)
+
+- README and registry entry: up to 59x fewer tokens, the largest figure we measured (it said 46x).
+- Tool list snapshot from the hosted server 1.4.3: the descriptions of `google_serp` and `url_scraper` say when to use them, and `google_serp` searches from the United States when `country` is left out (it was Kuwait).
+
 ## 1.3.0 (2026-12-23)
 
 - Tool list snapshot from the hosted server 1.4.0, with one new tool: `booking` (Booking.com hotel search with prices for your dates, one hotel's price and price calendar, reviews, room types, and every hotel of a country).

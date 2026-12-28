@@ -22,7 +22,7 @@
 
 ---
 
-The official [datafor.dev](https://datafor.dev) MCP server. Web data API & MCP server for AI agents: thousands of ready-made scrapers, any URL as clean Markdown, search results and keyword data behind one API key. Up to 46x fewer tokens than sending the page to an LLM, and the same record every time. This server gives Claude, Cursor and any MCP client those tools, so you can ask in plain language and get clean data back.
+The official [datafor.dev](https://datafor.dev) MCP server. Web data API & MCP server for AI agents: thousands of ready-made scrapers, any URL as clean Markdown, search results and keyword data behind one API key. Up to 59x fewer tokens than sending the page to an LLM, and the same record every time. This server gives Claude, Cursor and any MCP client those tools, so you can ask in plain language and get clean data back.
 
 ## What you can ask
 
