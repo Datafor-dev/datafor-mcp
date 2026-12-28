@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0 (2026-12-28)
+
+- Tool list snapshot from the hosted server 1.6.0, with four new tools for Turkish stores: `idefix` (search, product lists, product detail, every seller's offer, 30-day price history, reviews and questions), `n11` (search, product lists, product detail, sellers, stock per size and color), `pazarama` (product lists, product detail, stock, every category and product URL) and `mediamarkt` (product lists, product detail, stock and delivery dates, sellers, reviews).
+
 ## 1.3.1 (2026-12-28)
 
 - README and registry entry: up to 59x fewer tokens, the largest figure we measured (it said 46x).

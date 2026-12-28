@@ -121,6 +121,10 @@ Requires Node.js 20 or newer.
 | `akinon_products`, `ticimax_products`, `hybris_products`, `magento_products` | Stores on these platforms: Koton, Lacoste, English Home, Koçtaş, Penti, Rossmann and more | 1 per request |
 | `brand_store_products`, `gulf_store_products` | Single-brand stores such as DeFacto and Levi's; Sharaf DG, Xcite and Safat Home | 1 per request |
 | `migros_products`, `sok_products`, `hepsiburada` | Grocery and marketplace catalogs in Turkey: search, categories, product detail | 1 per request (`hepsiburada` 10 with `residential`) |
+| `idefix` | Idefix: search, category, brand, seller and campaign products, product detail, every seller's offer, stock, 30-day price history, reviews, questions, all product URLs | 1 per request; product detail, seller offers and price history 2 |
+| `n11` | N11: search, category and store products, product detail, the sellers a product page shows, stock per size and color, seller profiles | 1 per request |
+| `pazarama` | Pazarama: category, brand and store products, product detail, stock, every category and product URL | 1 per request; the category list 2 |
+| `mediamarkt` | MediaMarkt Turkey: category products, product detail, stock and delivery dates, marketplace sellers, reviews, every product URL | 1 per request |
 | `akakce` | Akakçe price comparison and retailer brochures | 10 per request (residential IPs) |
 | `booking` | Booking.com in every country: hotel search with prices for your dates, one hotel's price and price calendar, reviews, room types, every hotel of a country | 1 per request (finding a hotel by its URL adds 1) |
 | `dominos_tr`, `trendyol_go_food`, `yemeksepeti` | Restaurants near a location, menus, reviews and campaigns | 1 per request |
