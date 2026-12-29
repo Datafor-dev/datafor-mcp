@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 (2026-12-29)
+
+- Tool list snapshot from the hosted server 1.7.0: `brand_store_products` reads Jarir in Saudi Arabia, Kuwait, Qatar, the United Arab Emirates and Bahrain, and `url_scraper` opens pages built with JavaScript in a browser on its own, for the same 1 credit.
+- Fixed on the hosted server, so nothing to update: a call with several `urls`, `queries` or `products` now shows the assistant the results, not only the run ids.
+
 ## 1.4.0 (2026-12-28)
 
 - Tool list snapshot from the hosted server 1.6.0, with four new tools for Turkish stores: `idefix` (search, product lists, product detail, every seller's offer, 30-day price history, reviews and questions), `n11` (search, product lists, product detail, sellers, stock per size and color), `pazarama` (product lists, product detail, stock, every category and product URL) and `mediamarkt` (product lists, product detail, stock and delivery dates, sellers, reviews).

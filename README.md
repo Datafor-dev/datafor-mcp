@@ -119,7 +119,7 @@ Requires Node.js 20 or newer.
 | `inditex_products` | Bershka, Pull&Bear, Stradivarius, Massimo Dutti, Oysho and Lefties by country | 1 per 100 products |
 | `mango_products` | Mango in 82 countries: categories, products with colours, sizes and prices | 1 per request |
 | `akinon_products`, `ticimax_products`, `hybris_products`, `magento_products` | Stores on these platforms: Koton, Lacoste, English Home, Koçtaş, Penti, Rossmann and more | 1 per request |
-| `brand_store_products`, `gulf_store_products` | Single-brand stores such as DeFacto and Levi's; Sharaf DG, Xcite and Safat Home | 1 per request |
+| `brand_store_products`, `gulf_store_products` | Single-brand stores such as DeFacto, Levi's and Jarir (five Gulf countries); Sharaf DG, Xcite and Safat Home | 1 per request |
 | `migros_products`, `sok_products`, `hepsiburada` | Grocery and marketplace catalogs in Turkey: search, categories, product detail | 1 per request (`hepsiburada` 10 with `residential`) |
 | `idefix` | Idefix: search, category, brand, seller and campaign products, product detail, every seller's offer, stock, 30-day price history, reviews, questions, all product URLs | 1 per request; product detail, seller offers and price history 2 |
 | `n11` | N11: search, category and store products, product detail, the sellers a product page shows, stock per size and color, seller profiles | 1 per request |
